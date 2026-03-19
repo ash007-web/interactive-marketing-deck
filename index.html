@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Promotions — Clay Masterclass v3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ════ HUD ════ -->
+  <header id="hud">
+    <div class="hud-logo">
+      <div class="hud-logo-dot"></div>Digital Marketing
+    </div>
+    <div id="progressBar">
+      <div id="progressFill" style="width:9.09%"></div>
+    </div>
+    <div class="hud-actions">
+      <button class="hud-btn" id="btnAuto" onclick="toggleAuto()">▶ <span class="keep">Auto</span></button>
+      <button class="hud-btn" id="btnVoice" onclick="toggleVoice()">🔊 <span>Voice</span></button>
+      <button class="hud-btn" id="btnDark" onclick="toggleDark()">🌙 <span>Dark</span></button>
+      <button class="hud-btn" id="btnSettings" onclick="toggleSettings()">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ════ NARRATION OVERLAY SYSTEM ════ -->
+  <div id="narrateOverlay"></div>
+  <div id="narrateSlideLabel"></div>
+  <div id="speakerBlob">🎙️</div>
+  <div id="captionsBox">
+    <div id="captionsInner">
+      <div id="captionText"></div>
+    </div>
+  </div>
+  <div id="narrateBarWrap">
+    <div id="narrateBar"></div>
+  </div>
+
+  <!-- ════ DEEP DIVE MODAL ════ -->
+  <div id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  <div id="clayModal">
+    <div class="modal-tag" id="modalTag"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-section" id="modalExplain">
+      <div class="modal-section-label">📖 Explanation</div>
+      <div class="modal-body" id="modalExplainText"></div>
+    </div>
+    <div class="modal-section" id="modalExample">
+      <div class="modal-section-label">📌 Real-World Example</div>
+      <div class="modal-example">
+        <div class="modal-example-icon" id="modalExIcon"></div>
+        <div class="modal-example-text" id="modalExText"></div>
+      </div>
+    </div>
+    <div class="modal-section" id="modalProtip">
+      <div class="modal-section-label">💡 Pro-Tip</div>
+      <div class="modal-protip">
+        <div class="modal-protip-icon">⚡</div>
+        <div class="modal-protip-text" id="modalProTipText"></div>
+      </div>
+    </div>
+    <button class="modal-close" onclick="closeModal()">Close Deep Dive ✕</button>
+  </div>
+
+  <!-- ════ DECK ════ -->
+  <main id="deck" data-transition="morph">
+
+    <!-- ══════════════════════════════════════════════
+         S1 · PITCH — Deconstructing Unforgettable Ads
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-1 state-active" id="s1">
+      <div class="deco-blob f1" style="width:220px;height:220px;background:var(--c-lavender-d);opacity:.45;top:-65px;right:4%"></div>
+      <div class="deco-blob f3" style="width:130px;height:130px;background:var(--c-sky-d);opacity:.4;bottom:4%;left:3%"></div>
+      <div class="deco-blob f2" style="width:75px;height:75px;background:var(--c-peach-d);opacity:.55;top:25%;left:44%"></div>
+
+      <div class="pitch-wrap">
+
+        <!-- ── Header ── -->
+        <div class="pitch-header">
+          <div class="s-tag stag d1" style="margin:0 auto">🎬 Welcome &amp; Intro</div>
+          <h1 class="s-h1 stag d2">
+            Deconstructing <span class="s-accent">Unforgettable</span> Advertising
+          </h1>
+          <p class="pitch-tagline stag d3">
+            "We aren't just looking at how products are sold — we are looking at how brands embed themselves into culture."
+          </p>
+          <div class="pitch-strategy-row stag d4">
+            <span class="pitch-strategy-chip">❤️ Hero targets the Heart</span>
+            <span class="pitch-strategy-chip">🧠 Fevikwik targets the Mind</span>
+            <span class="pitch-strategy-chip">🎬 Ching's targets the Senses</span>
+          </div>
+        </div>
+
+        <!-- ── Three Brand Cards ── -->
+        <div class="pitch-cards-row stag-z d4">
+
+          <!-- Card 1: Hero Splendor -->
+          <div class="b-card pitch-brand-card bg-lav" data-key="intro-hero" aria-expanded="false" role="button" tabindex="0">
+            <div class="pitch-card-icon">🏍️</div>
+            <div class="pitch-brand-name">Hero Splendor</div>
+            <div class="pitch-brand-strategy">❤️ Brand Loyalty &amp; Emotion — The Heart</div>
+            <a class="pitch-watch-btn" href="https://youtu.be/ZVvmLakUtXE" target="_blank" rel="noopener">▶ Watch Ad</a>
+          </div>
+
+          <!-- Card 2: Fevikwik -->
+          <div class="b-card pitch-brand-card bg-lemon" data-key="intro-fevi" aria-expanded="false" role="button" tabindex="0">
+            <div class="pitch-card-icon">🪲</div>
+            <div class="pitch-brand-name">Fevikwik</div>
+            <div class="pitch-brand-strategy">🧠 Quick Wit &amp; Functional Utility — The Mind</div>
+            <a class="pitch-watch-btn" href="https://youtu.be/CcfZqA_R7Tc" target="_blank" rel="noopener">▶ Watch Ad</a>
+          </div>
+
+          <!-- Card 3: Ching's Secret -->
+          <div class="b-card pitch-brand-card bg-mint" data-key="intro-ching" aria-expanded="false" role="button" tabindex="0">
+            <div class="pitch-card-icon">🌶️</div>
+            <div class="pitch-brand-name">Ching's Secret</div>
+            <div class="pitch-brand-strategy">🎬 Entertainment &amp; Spectacle — The Senses</div>
+            <a class="pitch-watch-btn" href="https://youtu.be/9tel_cnP8oo" target="_blank" rel="noopener">▶ Watch Ad</a>
+          </div>
+
+        </div>
+
+        <!-- ── Hint ── -->
+        <p class="stag d7" style="font-size:.72rem;color:var(--ink4);font-family:'Nunito',sans-serif;font-weight:700">
+          👆 Click any card to open its Deep Dive analysis &nbsp;·&nbsp; ▶ Watch link opens the ad on YouTube
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S2 · TITLE
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-1" id="s2">
+      <div class="deco-blob f1" style="width:220px;height:220px;background:var(--c-lavender-d);opacity:.5;top:-70px;right:8%"></div>
+      <div class="deco-blob f3" style="width:130px;height:130px;background:var(--c-peach-d);opacity:.45;bottom:8%;left:6%"></div>
+      <div class="deco-blob f2" style="width:80px;height:80px;background:var(--c-sky-d);opacity:.55;top:20%;left:32%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">📣 ELEMENTS OF BUSINESS MANAGEMENT</div>
+            <h1 class="s-h1 stag d2">Marketing<br><span class="s-accent">Promotions</span> &amp;<br>Digital Basics</h1>
+            <p class="stag d3" style="font-size:1rem;color:var(--ink3);font-style:italic;max-width:420px">"How Brands Attract and Influence Customers"</p>
+            <div class="chip-row stag d4">
+              <div class="chip">🏷️ Sales Promo</div>
+              <div class="chip">📺 Advertising</div>
+              <div class="chip">🤝 Public Relations</div>
+              <div class="chip">📲 Digital Mktg</div>
+            </div>
+            <p class="stag d5" style="font-size:.75rem;color:var(--ink4);font-family:'Nunito',sans-serif;font-weight:700">👆 Click any bullet point for a Deep Dive explanation</p>
+          </div>
+          <div class="s1-visual stag-z d3">
+            <div class="s1-clay-tile bg-lav f1"><div class="s1-tile-em">📣</div><div class="s1-tile-lbl">Promotion</div></div>
+            <div class="s1-clay-tile bg-sky f2"><div class="s1-tile-em">🎯</div><div class="s1-tile-lbl">Targeting</div></div>
+            <div class="s1-clay-tile bg-peach f3"><div class="s1-tile-em">📈</div><div class="s1-tile-lbl">Growth</div></div>
+            <div class="s1-clay-tile bg-mint f4"><div class="s1-tile-em">💡</div><div class="s1-tile-lbl">Strategy</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S3 · WHAT IS PROMOTION
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-2" id="s3">
+      <div class="deco-blob f2" style="width:170px;height:170px;background:var(--c-sky-d);opacity:.4;top:-40px;right:5%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">📢 Chapter 1</div>
+            <h2 class="s-h2 stag d2">What is Promotion?</h2>
+            <div class="b-list stag d3" data-slide="3">
+              <div class="b-card" data-key="promo-comm" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lav">📡</div>Communication between brand &amp; customer<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="promo-ipr" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-sky">🎯</div>Used to <strong>Inform, Persuade &amp; Remind</strong><span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="promo-sales" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-mint">📊</div>Helps increase sales &amp; brand awareness<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="promo-4p" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-peach">🔄</div>Core element of the Marketing Mix (4Ps)<span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="ex-badge stag d5">📌 Coca-Cola summer ads — classic "Remind" strategy</div>
+          </div>
+          <div class="flex-col gap-sm stag-r d3" style="justify-content:center;align-items:center">
+            <div class="speech-stack">
+              <div class="speech-bub bg-lav f1">📢 "Jio 5G is here!"<div class="bub-tag">→ INFORM</div></div>
+              <div class="speech-bub right bg-peach f2">"Switch today — best deal!"<div class="bub-tag">→ PERSUADE</div></div>
+              <div class="speech-bub bg-mint f3">🥤 "Taste the feeling…"<div class="bub-tag">→ REMIND</div></div>
+            </div>
+            <div class="clay-md bg-sky f4" style="padding:1.1rem 1.5rem;text-align:center;margin-top:.5rem;width:100%;max-width:220px">
+              <div style="font-size:2.6rem">📣</div>
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:.92rem;color:var(--ink);margin-top:.3rem">Megaphone of Marketing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S4 · SALES PROMOTION
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-3" id="s4">
+      <div class="deco-blob f3" style="width:155px;height:155px;background:var(--c-lemon-d);opacity:.45;top:-30px;left:8%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">🎁 Chapter 2</div>
+            <h2 class="s-h2 stag d2">Sales Promotion</h2>
+            <div class="b-list stag d3" data-slide="4">
+              <div class="b-card" data-key="sp-shortterm" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lemon">⚡</div>Short-term incentives to drive quick sales<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="sp-urgency" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-peach">⏰</div>Creates urgency — "limited time only!"<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="sp-price" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-rose">💰</div>Targets price-sensitive customers<span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="ex-badge stag d5">📌 Flipkart Big Billion Days · Amazon Great Indian Festival</div>
+          </div>
+          <div class="price-grid stag-z d3">
+            <div class="price-tile bg-lemon f1"><div class="pt-em">🏷️</div><div class="pt-title">Discounts</div><div class="pt-sub">Up to 80% off!</div></div>
+            <div class="price-tile bg-peach f2"><div class="pt-em">🎟️</div><div class="pt-title">Coupons</div><div class="pt-sub">Save ₹200 today</div></div>
+            <div class="price-tile bg-rose f3"><div class="pt-em">🎁</div><div class="pt-title">Buy 1 Get 1</div><div class="pt-sub">BOGO offer</div></div>
+            <div class="price-tile bg-mint f4"><div class="pt-em">🧴</div><div class="pt-title">Free Sample</div><div class="pt-sub">Try before buy</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S5 · ADVERTISING
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-4" id="s5">
+      <div class="deco-blob f2" style="width:165px;height:165px;background:var(--c-sky-d);opacity:.4;bottom:-35px;left:4%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">📺 Chapter 3</div>
+            <h2 class="s-h2 stag d2">Advertising</h2>
+            <div class="b-list stag d3" data-slide="5">
+              <div class="b-card" data-key="ad-paid" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-sky">💳</div>Paid form of promotion<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="ad-reach" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-mint">🌍</div>Reaches large diverse audiences<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="ad-brand" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lav">🏆</div>Builds long-term brand awareness<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="ad-control" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lemon">🎛️</div>Full control over message &amp; timing<span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="ex-badge stag d5">📌 Nike "Just Do It" · YouTube pre-roll · IPL TV commercials</div>
+          </div>
+          <div class="stag-l d4" style="display:flex;justify-content:center;align-items:center">
+            <div class="screen-mock" style="background:#1a1a2e">
+              <div class="sm-bar" style="background:#2d2d44">
+                <div class="sm-dot" style="background:#FF5F57"></div>
+                <div class="sm-dot" style="background:#FEBC2E"></div>
+                <div class="sm-dot" style="background:#28C840"></div>
+              </div>
+              <div class="sm-body">
+                <div class="sm-banner" style="background:linear-gradient(135deg,#A78BFA,#60A5FA)">
+                  <span style="font-size:1.6rem">👟</span>
+                  <span style="font-family:'Nunito',sans-serif;font-weight:900;color:#fff;font-size:1rem">JUST DO IT</span>
+                </div>
+                <div class="sm-grid">
+                  <div class="sm-tile" style="background:#A78BFA">📺 TV Ads</div>
+                  <div class="sm-tile" style="background:#60A5FA">📱 Social</div>
+                  <div class="sm-tile" style="background:#34D399">▶️ YouTube</div>
+                  <div class="sm-tile" style="background:#FBBF24;color:#1a1a2e">📰 Print</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S6 · PUBLIC RELATIONS
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-5" id="s6">
+      <div class="deco-blob f1" style="width:145px;height:145px;background:var(--c-mint-d);opacity:.4;top:-15px;right:6%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">🤝 Chapter 4</div>
+            <h2 class="s-h2 stag d2">Public Relations</h2>
+            <div class="b-list stag d3" data-slide="6">
+              <div class="b-card" data-key="pr-image" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-mint">🌟</div>Builds positive company image<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="pr-trust" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-sky">🤝</div>Creates genuine public trust<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="pr-unpaid" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lav">🆓</div>Not directly paid like advertising<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="pr-long" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lemon">⏳</div>Long-term strategy for credibility<span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="pr-tags stag d5">
+              <div class="pr-tag">🎪 Events</div>
+              <div class="pr-tag">🌍 CSR Activities</div>
+              <div class="pr-tag">📰 Press Releases</div>
+              <div class="pr-tag">🛡️ Crisis Mgmt</div>
+            </div>
+            <div class="ex-badge stag d6">📌 Tata donating during Kerala floods — pure PR</div>
+          </div>
+          <div class="flex-col gap-md stag-z d3" style="align-items:center;justify-content:center">
+            <div class="pr-people-row">
+              <div class="person-fig f1"><div class="person-head bg-lav">🧑</div><div class="person-body bg-lav"></div><div class="person-lbl">Company</div></div>
+              <div class="hs-icon f2">🤝</div>
+              <div class="person-fig f3"><div class="person-head bg-mint">👥</div><div class="person-body bg-mint"></div><div class="person-lbl">Public</div></div>
+            </div>
+            <div class="clay-md bg-sky f4" style="padding:1rem 1.5rem;text-align:center;width:100%;max-width:230px">
+              <div style="font-size:1.8rem">💚</div>
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:.92rem;color:var(--ink)">Trust = Real Value</div>
+              <div style="font-family:'Nunito',sans-serif;font-weight:600;font-size:.72rem;color:var(--ink3);margin-top:.15rem">No money can buy genuine trust</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S7 · DIGITAL MARKETING
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-6" id="s7">
+      <div class="deco-blob f4" style="width:160px;height:160px;background:var(--c-rose-d);opacity:.35;top:-25px;left:4%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">🌐 Chapter 5</div>
+            <h2 class="s-h2 stag d2">Digital Marketing</h2>
+            <div class="b-list stag d3" data-slide="7">
+              <div class="b-card" data-key="dm-internet" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-rose">🌐</div>Marketing via internet platforms<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="dm-cost" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lav">💸</div>Cost-effective &amp; highly targeted<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="dm-realtime" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-sky">⚡</div>Fast, measurable, real-time results<span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="dm-data" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-mint">📊</div>Data-driven decisions possible<span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="dm-tags stag d5">
+              <div class="dm-tag">📱 Social Media</div>
+              <div class="dm-tag">🔍 SEO</div>
+              <div class="dm-tag">📧 Email Mktg</div>
+              <div class="dm-tag">✍️ Content</div>
+            </div>
+            <div class="ex-badge stag d6">📌 Instagram influencers · Google Search Ads · YouTube campaigns</div>
+          </div>
+          <div class="stag-l d4" style="display:flex;justify-content:center">
+            <div class="phone-clay">
+              <div class="ph-screen" style="background:#f8f8f8">
+                <div class="ph-notch"></div>
+                <div class="ph-stories">
+                  <div class="ph-av" style="background:linear-gradient(135deg,#f9a8d4,#fb923c)"></div>
+                  <div class="ph-av" style="background:linear-gradient(135deg,#a78bfa,#60a5fa);border-color:#a78bfa"></div>
+                  <div class="ph-av" style="background:linear-gradient(135deg,#34d399,#06b6d4);border-color:#34d399"></div>
+                </div>
+                <div class="ph-post" style="background:linear-gradient(135deg,#a78bfa,#fb923c)">
+                  <div style="text-align:center;color:#fff">
+                    <div style="font-size:1.5rem">🤳</div>
+                    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:.68rem">@brand_influencer</div>
+                    <div style="font-family:'Nunito',sans-serif;font-size:.6rem;opacity:.85">Use code SAVIO20</div>
+                  </div>
+                </div>
+                <div class="ph-acts">❤️ 🔁 💬 📤</div>
+                <div class="ph-sponsored">
+                  <div class="ph-g-badge">G</div>
+                  <div style="font-family:'Nunito',sans-serif;font-size:.6rem;font-weight:700;color:#555">Sponsored · Search</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S8 · COMPARISON
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-7" id="s8">
+      <div class="deco-blob f1" style="width:125px;height:125px;background:var(--c-lemon-d);opacity:.4;top:-15px;right:4%"></div>
+      <div class="slide-wrap">
+        <div class="s-one-col">
+          <div>
+            <div class="s-tag stag d1" style="margin:0 auto .6rem">⚖️ Comparison</div>
+            <h2 class="s-h2 stag d2">All Promotion Tools — Side by Side</h2>
+          </div>
+          <div class="comp-grid stag d3" style="width:100%">
+            <div class="comp-card bg-lemon f1">
+              <div class="comp-em">🏷️</div>
+              <div class="comp-title">Sales Promo</div>
+              <div class="comp-attrs">
+                <div class="comp-row"><span class="comp-lbl">Goal</span>Boost Sales</div>
+                <div class="comp-row"><span class="comp-lbl">Time</span>Short-term</div>
+                <div class="comp-row"><span class="comp-lbl">Cost</span>Medium</div>
+                <div class="comp-row"><span class="comp-lbl">e.g.</span>Discounts</div>
+              </div>
+            </div>
+            <div class="comp-card bg-sky f2">
+              <div class="comp-em">📺</div>
+              <div class="comp-title">Advertising</div>
+              <div class="comp-attrs">
+                <div class="comp-row"><span class="comp-lbl">Goal</span>Awareness</div>
+                <div class="comp-row"><span class="comp-lbl">Time</span>Long-term</div>
+                <div class="comp-row"><span class="comp-lbl">Cost</span>High</div>
+                <div class="comp-row"><span class="comp-lbl">e.g.</span>TV Ads</div>
+              </div>
+            </div>
+            <div class="comp-card bg-mint f3">
+              <div class="comp-em">🤝</div>
+              <div class="comp-title">Public Relations</div>
+              <div class="comp-attrs">
+                <div class="comp-row"><span class="comp-lbl">Goal</span>Build Trust</div>
+                <div class="comp-row"><span class="comp-lbl">Time</span>Long-term</div>
+                <div class="comp-row"><span class="comp-lbl">Cost</span>Indirect</div>
+                <div class="comp-row"><span class="comp-lbl">e.g.</span>CSR Acts</div>
+              </div>
+            </div>
+            <div class="comp-card bg-lav f4">
+              <div class="comp-em">📲</div>
+              <div class="comp-title">Digital Mktg</div>
+              <div class="comp-attrs">
+                <div class="comp-row"><span class="comp-lbl">Goal</span>Engage</div>
+                <div class="comp-row"><span class="comp-lbl">Time</span>Both</div>
+                <div class="comp-row"><span class="comp-lbl">Cost</span>Variable</div>
+                <div class="comp-row"><span class="comp-lbl">e.g.</span>Influencer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S9 · CASE STUDY — Zomato
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-8" id="s9">
+      <div class="deco-blob f2" style="width:145px;height:145px;background:var(--c-peach-d);opacity:.45;bottom:-25px;right:4%"></div>
+      <div class="slide-wrap">
+        <div class="s-two-col">
+          <div class="flex-col gap-md">
+            <div class="s-tag stag d1">📂 Case Study</div>
+            <h2 class="s-h2 stag d2">Zomato's Marketing Mix</h2>
+            <div class="b-list stag d3" data-slide="9">
+              <div class="b-card" data-key="cs-adv" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-peach">📺</div>
+                <div><strong>Advertising:</strong> Witty TV &amp; YouTube ads</div><span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="cs-sp" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lemon">🏷️</div>
+                <div><strong>Sales Promo:</strong> Zomato Gold, flash deals</div><span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="cs-pr" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-mint">🌍</div>
+                <div><strong>PR / CSR:</strong> "Feeding India" initiative</div><span class="b-card-hint">Tap to explore</span>
+              </div>
+              <div class="b-card" data-key="cs-dm" aria-expanded="false" role="button" tabindex="0">
+                <div class="b-icon bg-lav">📲</div>
+                <div><strong>Digital:</strong> Meme marketing on X/Twitter</div><span class="b-card-hint">Tap to explore</span>
+              </div>
+            </div>
+            <div class="ex-badge stag d6">🍕 Zomato = Omnichannel Marketing in real life</div>
+          </div>
+          <div class="stag-z d4" style="display:flex;justify-content:center">
+            <div class="cs-phone f1">
+              <div class="cs-screen">
+                <div class="cs-topbar" style="background:#E53E3E"><span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;color:#fff">🍕 Zomato</span><span style="font-size:1rem">🛒</span></div>
+                <div class="cs-banner" style="background:linear-gradient(135deg,#E53E3E,#F56565)">
+                  <div style="text-align:center;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;line-height:1.2">🔥 Big Deals<br>Today Only!</div>
+                </div>
+                <div style="padding:5px 10px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.72rem;color:#666">Nearby Restaurants</div>
+                <div class="cs-item">
+                  <div class="cs-av" style="background:linear-gradient(135deg,#FED7AA,#F97316)">🍔</div>
+                  <div><div class="cs-info-title">Burger King</div><div class="cs-info-sub">BOGO offer 🔥</div></div>
+                </div>
+                <div class="cs-item">
+                  <div class="cs-av" style="background:linear-gradient(135deg,#BBF7D0,#34D399)">🍕</div>
+                  <div><div class="cs-info-title">Domino's Pizza</div><div class="cs-info-sub">₹299 deal 🎉</div></div>
+                </div>
+                <div class="cs-gold" style="background:#FEF9C3;color:#854D0E">⭐ Zomato Gold — 50% off!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S10 · QUIZ
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-9" id="s10">
+      <div class="deco-blob f1" style="width:135px;height:135px;background:var(--c-sky-d);opacity:.4;top:-25px;right:6%"></div>
+      <div class="slide-wrap">
+        <div class="s-one-col">
+          <div>
+            <div class="s-tag stag d1" style="margin:0 auto .6rem">🎯 Interactive Quiz</div>
+            <h2 class="s-h2 stag d2">Test Your Knowledge!</h2>
+          </div>
+          <div class="quiz-shell stag d3" style="width:100%">
+            <div class="quiz-hdr">
+              <div class="quiz-score-lbl">Score: <span id="qzScore">0</span>/5</div>
+              <div class="quiz-pbar-wrap">
+                <div class="quiz-pbar" id="qzPbar" style="width:0%"></div>
+              </div>
+              <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;color:var(--ink3)" id="qzNum">1 / 5</div>
+            </div>
+            <div class="quiz-card" id="quizCard">
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:.7rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase" id="qzQ">Loading…</div>
+              <div class="quiz-scenario" id="qzSc"></div>
+              <div class="quiz-opts" id="qzOpts"></div>
+              <div class="quiz-fb" id="qzFb"></div>
+              <div class="quiz-nav">
+                <div class="quiz-score-lbl">Progress: <span id="qzPct">0</span>%</div>
+                <button class="quiz-next-btn" id="qzNext" onclick="qzNextQ()">Next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         S11 · SUMMARY
+    ══════════════════════════════════════════════ -->
+    <section class="slide sl-bg-10" id="s11">
+      <div class="deco-blob f3" style="width:175px;height:175px;background:var(--c-mint-d);opacity:.35;top:-35px;right:4%"></div>
+      <div class="slide-wrap">
+        <div class="s-one-col">
+          <div>
+            <div class="s-tag stag d1" style="margin:0 auto .6rem">🧾 Summary</div>
+            <h2 class="s-h2 stag d2">Five Key Takeaways</h2>
+            <p class="stag d3" style="font-size:.95rem;color:var(--ink3);margin-top:.3rem">Everything learned — in five clay cards 🎨</p>
+          </div>
+          <div class="sum-row stag d4">
+            <div class="sum-tile bg-lav f1"><div class="sum-em">📣</div><div class="sum-title">Promotion</div><div class="sum-desc">Inform, persuade &amp; remind customers</div></div>
+            <div class="sum-tile bg-lemon f2"><div class="sum-em">🏷️</div><div class="sum-title">Sales Promo</div><div class="sum-desc">Short-term boosts &amp; urgency tactics</div></div>
+            <div class="sum-tile bg-sky f3"><div class="sum-em">📺</div><div class="sum-title">Advertising</div><div class="sum-desc">Paid awareness at mass scale</div></div>
+            <div class="sum-tile bg-mint f4"><div class="sum-em">🤝</div><div class="sum-title">Public Relations</div><div class="sum-desc">Trust via non-paid communication</div></div>
+            <div class="sum-tile bg-rose f1"><div class="sum-em">📲</div><div class="sum-title">Digital Marketing</div><div class="sum-desc">Modern data-driven online strategy</div></div>
+          </div>
+          <div class="ex-badge stag d6">🎓 Course 24INMCAT208</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════ SETTINGS PANEL ════ -->
+  <div id="settingsPanel">
+    <div class="panel-title">Animation Speed</div>
+    <div class="speed-row">
+      <span class="speed-lbl">Fast</span>
+      <input type="range" min="0.4" max="2.2" step="0.2" value="1" id="speedSlider" oninput="setSpeed(this.value)">
+      <span class="speed-lbl" id="speedLbl">1×</span>
+    </div>
+    <div class="panel-title" style="margin-top:1rem">Auto-slide Interval</div>
+    <div class="panel-row">
+      <button class="panel-btn selected" onclick="setAutoInterval(5000,this)">5s</button>
+      <button class="panel-btn" onclick="setAutoInterval(8000,this)">8s</button>
+      <button class="panel-btn" onclick="setAutoInterval(12000,this)">12s</button>
+    </div>
+    <div class="panel-title" style="margin-top:1rem">Transition Style</div>
+    <div class="panel-row" id="transitionBtns">
+      <button class="panel-btn selected" onclick="setTransition('morph',this)" title="3D Morph Flip">🔀 Morph</button>
+      <button class="panel-btn" onclick="setTransition('slide',this)" title="Classic Slide Push">↔ Slide</button>
+      <button class="panel-btn" onclick="setTransition('fade',this)" title="Smooth Crossfade">✦ Fade</button>
+    </div>
+  </div>
+
+  <!-- ════ BOTTOM CONTROLS ════ -->
+  <footer id="controls">
+    <button class="ctrl-nav" id="btnPrev" onclick="goSlide(S.cur-1)" disabled>◀</button>
+    <div id="dotsRow"></div>
+    <div id="slideInfo">1 / 11</div>
+    <button class="ctrl-nav" id="btnNext" onclick="goSlide(S.cur+1)">▶</button>
+  </footer>
+
+  <div id="autoTimer" onclick="toggleAuto()" title="Auto-play">
+    <svg width="46" height="46" style="position:absolute;inset:0">
+      <circle cx="23" cy="23" r="20" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"
+        id="autoRing" style="transform:rotate(-90deg);transform-origin:center;stroke-dasharray:126;stroke-dashoffset:126" />
+    </svg>
+    <span id="autoIcon">▶</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
